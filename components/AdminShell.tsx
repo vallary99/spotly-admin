@@ -9,6 +9,7 @@ import { Logo } from "./Logo";
 const NAV = [
   { href: "/", label: "Dashboard", icon: "bi-speedometer2" },
   { href: "/businesses", label: "Businesses", icon: "bi-shop" },
+  { href: "/business-approvals", label: "Business Approvals", icon: "bi-clipboard-check" },
   { href: "/transactions", label: "Transactions", icon: "bi-credit-card" },
   { href: "/moderation", label: "Moderation Queue", icon: "bi-flag" },
   { href: "/send-history", label: "Send History", icon: "bi-envelope" },

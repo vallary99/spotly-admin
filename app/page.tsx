@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AdminShell } from "@/components/AdminShell";
 import { api, tierLabel, type AnalyticsSummary, type UsagePoint } from "@/lib/api";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
@@ -47,6 +48,36 @@ export default function DashboardPage() {
         <p className="text-warm-clay">Loading…</p>
       ) : summary ? (
         <>
+          {/* "Needs your attention" (Val, Sep 2026) — the stat cards
+              below answer "what are the numbers," this answers "what
+              do I actually need to do today." Only shown once loaded,
+              and only the items that are actually non-zero — an admin
+              with a clean queue shouldn't see three empty "0" cards. */}
+          {(summary.needsAttention.pendingMadeInKenya > 0 ||
+            summary.needsAttention.moderationQueueCount > 0 ||
+            summary.needsAttention.stuckPayments > 0) && (
+            <div className="mb-6 rounded-spotly border border-terracotta bg-[rgba(199,101,58,0.06)] p-5">
+              <h3 className="mb-3 text-sm font-semibold text-warm-brown">Needs your attention</h3>
+              <div className="flex flex-wrap gap-3">
+                {summary.needsAttention.pendingMadeInKenya > 0 && (
+                  <Link href="/business-approvals" className="flex items-center gap-2 rounded-full border border-terracotta bg-surface px-4 py-2 text-sm font-semibold text-terracotta">
+                    <i className="bi bi-clipboard-check" /> {summary.needsAttention.pendingMadeInKenya} business approval{summary.needsAttention.pendingMadeInKenya === 1 ? "" : "s"} pending
+                  </Link>
+                )}
+                {summary.needsAttention.moderationQueueCount > 0 && (
+                  <Link href="/moderation" className="flex items-center gap-2 rounded-full border border-terracotta bg-surface px-4 py-2 text-sm font-semibold text-terracotta">
+                    <i className="bi bi-flag" /> {summary.needsAttention.moderationQueueCount} item{summary.needsAttention.moderationQueueCount === 1 ? "" : "s"} in moderation queue
+                  </Link>
+                )}
+                {summary.needsAttention.stuckPayments > 0 && (
+                  <Link href="/transactions" className="flex items-center gap-2 rounded-full border border-terracotta bg-surface px-4 py-2 text-sm font-semibold text-terracotta">
+                    <i className="bi bi-exclamation-triangle" /> {summary.needsAttention.stuckPayments} payment{summary.needsAttention.stuckPayments === 1 ? "" : "s"} stuck
+                  </Link>
+                )}
+              </div>
+            </div>
+          )}
+
           <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-4">
             <SummaryCard label="Registered Businesses" value={summary.totalBusinesses} icon="bi-shop" />
             <SummaryCard label="Registered Users" value={summary.totalUsers} icon="bi-people" />

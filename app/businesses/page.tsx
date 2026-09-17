@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { AdminShell } from "@/components/AdminShell";
 import { api, tierLabel, type AdminBusiness, type AdminBusinessDetail, type AdminReview, type BusinessFilters } from "@/lib/api";
 
@@ -302,15 +303,17 @@ export default function BusinessesPage() {
                 </td>
                 <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
                   <div className="flex gap-1.5">
-                    {/* A Made in Kenya business awaiting review shows
-                        ONLY the approval actions — Deactivate, Hidden
-                        Gem, and the reward-program buttons don't mean
-                        anything yet for a business that isn't even
-                        live (Val, Sep 2026: Business Approvals). Once
-                        approved (or rejected), it falls through to the
-                        normal action set every other business gets. */}
+                    {/* Approve/Reject moved to their own dedicated
+                        queue (Val, Sep 2026: Business Approvals) —
+                        Deactivate, Hidden Gem, and the reward-program
+                        buttons still don't mean anything for a business
+                        that isn't live yet, so this stays a simple
+                        pointer rather than falling through to that
+                        full action set. */}
                     {b.type === "MADE_IN_KENYA" && b.approvalStatus === "PENDING" ? (
-                      <ApprovalButtons business={b} onDone={load} />
+                      <Link href="/business-approvals" className="text-xs font-semibold text-terracotta underline underline-offset-2">
+                        Awaiting review
+                      </Link>
                     ) : (
                       <>
                     {b.isSuspended ? (
@@ -494,76 +497,6 @@ function LabeledSelect({
 // the ones judged most reached-for; this is genuinely everything else).
 // Slides in from the right rather than replacing the page content, so
 // the table stays visible underneath while adjusting these.
-// The only action shown for a Made in Kenya business still awaiting
-// review (Val, Sep 2026: Business Approvals) — everything else about
-// managing a business (suspend, hidden gem, rewards) doesn't apply
-// until it's actually approved. Reject asks for an optional reason
-// inline rather than opening a whole modal, since it's a quick,
-// occasional action.
-function ApprovalButtons({ business, onDone }: { business: AdminBusiness; onDone: () => void }) {
-  const [busy, setBusy] = useState(false);
-  const [rejecting, setRejecting] = useState(false);
-  const [reason, setReason] = useState("");
-
-  const approve = async () => {
-    setBusy(true);
-    try {
-      await api.businesses.approveMadeInKenya(business.id);
-      onDone();
-    } catch {
-      // leave the row as-is on failure, same posture as the rest of this app
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const reject = async () => {
-    setBusy(true);
-    try {
-      await api.businesses.rejectMadeInKenya(business.id, reason || undefined);
-      onDone();
-    } catch {
-      // same posture as above
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  if (rejecting) {
-    return (
-      <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
-        <input
-          value={reason}
-          onChange={(e) => setReason(e.target.value)}
-          placeholder="Reason (optional)"
-          className="w-36 rounded-full border border-border bg-cream px-2.5 py-1 text-xs outline-none focus:border-terracotta"
-        />
-        <button onClick={reject} disabled={busy} className="rounded-full bg-error px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50">
-          Confirm
-        </button>
-        <button onClick={() => setRejecting(false)} className="rounded-full border border-border px-2.5 py-1 text-xs font-semibold hover:bg-cream">
-          Cancel
-        </button>
-      </div>
-    );
-  }
-
-  return (
-    <>
-      <button onClick={approve} disabled={busy} className="rounded-full bg-terracotta px-2.5 py-1 text-xs font-semibold text-white disabled:opacity-50">
-        Approve
-      </button>
-      <button
-        onClick={() => setRejecting(true)}
-        disabled={busy}
-        className="rounded-full border border-error px-2.5 py-1 text-xs font-semibold text-error hover:bg-[rgba(214,90,74,0.08)] disabled:opacity-50"
-      >
-        Reject
-      </button>
-    </>
-  );
-}
-
 function FilterDrawer({
   filters,
   categories,

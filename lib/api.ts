@@ -128,6 +128,11 @@ export interface AnalyticsSummary {
   activeBusinesses: number;
   suspendedBusinesses: number;
   tierBreakdown: Record<string, number>;
+  needsAttention: {
+    pendingMadeInKenya: number;
+    moderationQueueCount: number;
+    stuckPayments: number;
+  };
 }
 
 export interface UsagePoint {
@@ -167,6 +172,7 @@ export interface AdminBusinessDetail {
   id: string;
   name: string;
   type: string;
+  madeInKenyaCategory: string | null;
   categories: string[];
   budgetMin: number | null;
   budgetMax: number | null;
@@ -412,7 +418,9 @@ export const api = {
         method: "POST",
         body: JSON.stringify(dto),
       }),
-    sendHistory: () => request<EmailSendLog[]>("/admin/email-sends"),
+    sendHistory: (filters: { templateName?: string; from?: string; to?: string; limit?: number; offset?: number } = {}) =>
+      request<{ results: EmailSendLog[]; total: number }>(`/admin/email-sends${toQueryString(filters as Record<string, unknown>)}`),
+    sendHistoryTemplateNames: () => request<string[]>("/admin/email-sends/template-names"),
   },
   transactions: {
     list: (filters: TransactionFilters) =>
