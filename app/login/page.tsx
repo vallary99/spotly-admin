@@ -30,7 +30,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
           <Logo height={48} />
-          <p className="mt-2 text-sm text-warm-clay">Platform operations — not the consumer app.</p>
+          <p className="mt-2 text-sm text-warm-clay">Platform operations, not the consumer app.</p>
         </div>
         <form onSubmit={handleSubmit} className="rounded-spotly border border-border bg-surface p-7 shadow-[0_18px_40px_rgba(67,53,47,0.1)]">
           <label className="mb-4 block">
@@ -66,7 +66,7 @@ export default function LoginPage() {
           </Link>
         </form>
         <p className="mt-5 text-center text-xs text-warm-clay">
-          No self-serve signup — admin access is granted directly, not requested here.
+          No self-serve signup. Admin access is granted directly, not requested here.
         </p>
       </div>
     </div>

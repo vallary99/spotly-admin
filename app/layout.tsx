@@ -4,7 +4,7 @@ import { AppProviders } from "@/components/AppProviders";
 
 export const metadata: Metadata = {
   title: "Spotly Admin",
-  description: "Platform operations for Spotly — not the consumer app.",
+  description: "Platform operations for Spotly, not the consumer app.",
   robots: { index: false, follow: false }, // never indexed, this is an internal tool
   icons: {
     icon: [

@@ -30,7 +30,7 @@ export default function ConfigurationPage() {
         <div>
           <h1 className="text-2xl text-warm-brown">Pricing &amp; Tiers</h1>
           <p className="text-sm text-warm-clay">
-            Package pricing and limits. Changes take effect immediately for every business on that tier — this isn&apos;t
+            Package pricing and limits. Changes take effect immediately for every business on that tier. This isn&apos;t
             a draft/publish flow.
           </p>
         </div>
@@ -143,7 +143,7 @@ function GoLiveReminderCard() {
           gap between "the reminders stopped" and "the listing went
           inactive with no further warning" (Val, Sep 2026). */}
       <p className="mb-4 text-xs text-warm-clay">
-        A still-photo-less business goes inactive after <strong>{inactiveAfterDays} days</strong> — right after the last reminder.
+        A still-photo-less business goes inactive after <strong>{inactiveAfterDays} days</strong>, right after the last reminder.
       </p>
       {error && <p className="mb-3 text-sm text-error">{error}</p>}
       <div className="flex items-center gap-3">
@@ -266,7 +266,7 @@ function TierCard({ tier, limit, onSaved }: { tier: string; limit: TierLimit; on
           />
         </Field>
 
-        <Field label="Extra features" hint="One per line — shown as bullet points on the package card">
+        <Field label="Extra features" hint="One per line, shown as bullet points on the package card">
           <textarea
             value={form.extraFeatures}
             onChange={(e) => setForm({ ...form, extraFeatures: e.target.value })}

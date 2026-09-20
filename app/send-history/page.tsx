@@ -108,7 +108,7 @@ export default function SendHistoryPage() {
                 <td className="px-4 py-3">
                   {h.recipientEmail ?? `${h.recipientCount} recipient${h.recipientCount === 1 ? "" : "s"}`}
                 </td>
-                <td className="px-4 py-3">{h.businessName ?? "—"}</td>
+                <td className="px-4 py-3">{h.businessName ?? "-"}</td>
                 <td className="px-4 py-3">{h.sentByAdminId ? "Admin" : "System"}</td>
                 <td className="px-4 py-3 text-xs text-warm-clay">{new Date(h.createdAt).toLocaleString()}</td>
               </tr>

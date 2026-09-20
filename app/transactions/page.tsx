@@ -115,7 +115,7 @@ export default function TransactionsPage() {
                   {t.currency} {t.amount.toLocaleString()}
                 </td>
                 <td className={`px-4 py-3 font-semibold ${STATUS_STYLES[t.status] ?? ""}`}>{t.status}</td>
-                <td className="px-4 py-3 text-xs text-warm-clay">{t.mpesaReceiptNumber ?? "—"}</td>
+                <td className="px-4 py-3 text-xs text-warm-clay">{t.mpesaReceiptNumber ?? "-"}</td>
                 <td className="px-4 py-3 text-xs text-warm-clay">{new Date(t.createdAt).toLocaleString()}</td>
                 <td className="px-4 py-3">
                   {/* PENDING payments already get auto-rechecked every 5

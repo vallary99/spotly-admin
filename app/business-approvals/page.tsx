@@ -63,7 +63,7 @@ export default function BusinessApprovalsPage() {
     <AdminShell>
       <h1 className="mb-1 text-2xl text-warm-brown">Business Approvals</h1>
       <p className="mb-6 text-sm text-warm-clay">
-        {items ? `${items.length} pending` : "…"} — Made in Kenya applications waiting for review.
+        {items ? `${items.length} pending` : "…"}, Made in Kenya applications waiting for review.
       </p>
 
       {items === null && <p className="text-warm-clay">Loading…</p>}

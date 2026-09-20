@@ -44,7 +44,7 @@ export default function QuickFiltersConfigPage() {
         <div>
           <h1 className="text-2xl text-warm-brown">Quick Filters</h1>
           <p className="text-sm text-warm-clay">
-            The homepage&apos;s quick-filter chips. Each maps to one or more categories — a category can belong to
+            The homepage&apos;s quick-filter chips. Each maps to one or more categories. A category can belong to
             more than one group.
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function QuickFiltersConfigPage() {
       {!groups ? (
         <p className="text-sm text-warm-clay">Loading…</p>
       ) : sorted.length === 0 ? (
-        <p className="text-sm text-warm-clay">No quick filter groups yet — add the first one above.</p>
+        <p className="text-sm text-warm-clay">No quick filter groups yet. Add the first one above.</p>
       ) : (
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {sorted.map((g) =>

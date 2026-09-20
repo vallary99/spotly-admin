@@ -37,7 +37,7 @@ export default function CategoriesConfigPage() {
         {!categories ? (
           <p className="text-sm text-warm-clay">Loading…</p>
         ) : categories.length === 0 ? (
-          <p className="text-sm text-warm-clay">No categories yet — add the first one below.</p>
+          <p className="text-sm text-warm-clay">No categories yet. Add the first one below.</p>
         ) : (
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (

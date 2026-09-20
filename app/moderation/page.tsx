@@ -35,7 +35,7 @@ export default function ModerationPage() {
     <AdminShell>
       <h1 className="mb-1 text-2xl text-warm-brown">Moderation Queue</h1>
       <p className="mb-6 text-sm text-warm-clay">
-        {items ? `${items.length} pending` : "…"} — spot-checked uploads and possible duplicate/stolen images, waiting for a human look.
+        {items ? `${items.length} pending` : "…"}, spot-checked uploads and possible duplicate/stolen images, waiting for a human look.
       </p>
 
       {items === null && <p className="text-warm-clay">Loading…</p>}

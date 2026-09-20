@@ -50,7 +50,7 @@ export default function NeighborhoodsConfigPage() {
       {!neighborhoods ? (
         <p className="mt-6 text-sm text-warm-clay">Loading…</p>
       ) : neighborhoods.length === 0 ? (
-        <p className="mt-6 text-sm text-warm-clay">No neighborhoods yet — add the first one above.</p>
+        <p className="mt-6 text-sm text-warm-clay">No neighborhoods yet. Add the first one above.</p>
       ) : (
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {byCity.map(([city, list]) => (

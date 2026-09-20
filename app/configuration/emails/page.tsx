@@ -63,7 +63,7 @@ export default function EmailsPage() {
       <div className="mb-8 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
         {templates.length === 0 && (
           <p className="col-span-full rounded-spotly border border-border bg-surface p-8 text-center text-warm-clay">
-            No templates yet — create one to start sending reward offers or announcements.
+            No templates yet. Create one to start sending reward offers or announcements.
           </p>
         )}
         {templates.map((t) => {
@@ -87,7 +87,7 @@ export default function EmailsPage() {
             {isAutomatic && (
               <p className="mb-3 text-xs text-warm-clay">
                 <i className="bi bi-lightning-charge-fill mr-1 text-terracotta" />
-                Fires automatically — not manually sendable
+                Fires automatically, not manually sendable
               </p>
             )}
             <div className="flex gap-1.5">
@@ -225,7 +225,7 @@ function SendFlow({ template, onCancel, onSent }: { template: EmailTemplate; onC
             <div className="mb-6 rounded-spotly border border-border bg-surface p-5">
               <p className="mb-3 text-sm font-semibold text-warm-clay">
                 {preview.matchCount} business{preview.matchCount === 1 ? "" : "es"} match
-                {preview.usingSampleData && " — showing sample data below since none match yet"}
+                {preview.usingSampleData && ", showing sample data below since none match yet"}
               </p>
               <div className="rounded-xl border border-border bg-cream p-4">
                 <p className="mb-2 text-sm font-semibold">{preview.subject}</p>

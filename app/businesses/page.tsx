@@ -105,7 +105,7 @@ export default function BusinessesPage() {
       <div className="mb-5 flex items-center justify-between">
         <div>
           <h1 className="text-2xl text-warm-brown">Businesses</h1>
-          <p className="text-sm text-warm-clay">{data ? `${data.total} matching` : "…"} — every filter below combines concurrently.</p>
+          <p className="text-sm text-warm-clay">{data ? `${data.total} matching` : "…"}, every filter below combines concurrently.</p>
         </div>
         <div className="flex gap-2">
           <button
@@ -268,7 +268,7 @@ export default function BusinessesPage() {
                   {b.type === "EXPERIENCE_HOST" && "Experience Host"}
                   {b.type === "MADE_IN_KENYA" && "Made in Kenya"}
                 </td>
-                <td className="px-4 py-3">{b.neighborhood ?? "—"}</td>
+                <td className="px-4 py-3">{b.neighborhood ?? "-"}</td>
                 <td className="px-4 py-3">{b.profileViews}</td>
                 <td className="px-4 py-3">{b.savesCount}</td>
                 <td className="px-4 py-3">
@@ -298,7 +298,7 @@ export default function BusinessesPage() {
                       {b.approvalStatus === "REJECTED" && <span className="text-xs font-semibold text-error">Rejected</span>}
                     </>
                   ) : (
-                    <span className="text-xs text-warm-clay">—</span>
+                    <span className="text-xs text-warm-clay">-</span>
                   )}
                 </td>
                 <td className="px-4 py-3" onClick={(e) => e.stopPropagation()}>
@@ -609,7 +609,7 @@ function FilterDrawer({
 // dashboard's usage chart), just with a year added since these dates
 // can be far apart in time, not all within the same recent chart.
 function formatDate(iso: string | null): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 }
 
@@ -665,16 +665,16 @@ function BusinessDetailModal({
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-warm-clay">About</p>
                 <DetailRow label="Type" value={detail.type === "VENUE" ? "Venue" : "Experience Host"} />
                 <DetailRow label="City / Neighbourhood" value={`${detail.city}${detail.neighborhood ? ` / ${detail.neighborhood}` : ""}`} />
-                <DetailRow label="Address" value={detail.address || "—"} />
-                <DetailRow label="Description" value={detail.description ? <span className="whitespace-pre-wrap text-left">{detail.description}</span> : "—"} />
+                <DetailRow label="Address" value={detail.address || "-"} />
+                <DetailRow label="Description" value={detail.description ? <span className="whitespace-pre-wrap text-left">{detail.description}</span> : "-"} />
               </div>
 
               <div className="mb-4 rounded-2xl border border-border p-3">
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-warm-clay">Contact</p>
-                <DetailRow label="Call" value={detail.callPhone || "—"} />
-                <DetailRow label="WhatsApp" value={detail.whatsappPhone || "—"} />
-                <DetailRow label="Email" value={detail.email || "—"} />
-                <DetailRow label="Website" value={detail.website || "—"} />
+                <DetailRow label="Call" value={detail.callPhone || "-"} />
+                <DetailRow label="WhatsApp" value={detail.whatsappPhone || "-"} />
+                <DetailRow label="Email" value={detail.email || "-"} />
+                <DetailRow label="Website" value={detail.website || "-"} />
               </div>
 
               <div className="mb-4 rounded-2xl border border-border p-3">
@@ -686,7 +686,7 @@ function BusinessDetailModal({
                 {detail.discountPercent > 0 && <DetailRow label="Discount" value={`${detail.discountPercent}%`} />}
                 {detail.isTrialing && <DetailRow label="Trial ends" value={formatDate(detail.trialEndsAt)} />}
                 {!detail.isTrialing && detail.trialOfferTier && (
-                  <DetailRow label="Trial offer pending" value={`${tierLabel(detail.trialOfferTier)}, ${detail.trialOfferDays}d — not yet claimed`} />
+                  <DetailRow label="Trial offer pending" value={`${tierLabel(detail.trialOfferTier)}, ${detail.trialOfferDays}d, not yet claimed`} />
                 )}
                 {detail.gracePeriodEndsAt && <DetailRow label="Grace period ends" value={formatDate(detail.gracePeriodEndsAt)} />}
               </div>
@@ -811,7 +811,7 @@ function ReviewsModal({
       <div className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-spotly border border-border bg-surface p-6">
         <div className="mb-4 flex items-start justify-between">
           <div>
-            <h3 className="text-lg text-warm-brown">Reviews — {businessName}</h3>
+            <h3 className="text-lg text-warm-brown">Reviews for {businessName}</h3>
             <p className="text-xs text-warm-clay">{data ? `${data.total} total` : "…"}</p>
           </div>
           <button onClick={onClose} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-cream" aria-label="Close">
@@ -909,11 +909,11 @@ function SuspendModal({ business, onClose, onDone }: { business: AdminBusiness; 
         <h3 className="mb-1 text-lg text-warm-brown">Deactivate {business.name}</h3>
         <p className="mb-4 text-xs text-warm-clay">Hides this business from public browse/search immediately. The owner can still see and edit their own profile.</p>
         <label className="mb-3 block">
-          <span className="mb-1 block text-xs font-semibold text-warm-clay">Reason (optional — shown to the owner if given)</span>
+          <span className="mb-1 block text-xs font-semibold text-warm-clay">Reason (optional, shown to the owner if given)</span>
           <textarea value={reason} onChange={(e) => setReason(e.target.value)} rows={2} className="w-full rounded-xl border border-border bg-cream px-3 py-2 text-sm outline-none focus:border-terracotta" />
         </label>
         <label className="mb-4 block">
-          <span className="mb-1 block text-xs font-semibold text-warm-clay">Until (optional — blank means indefinite)</span>
+          <span className="mb-1 block text-xs font-semibold text-warm-clay">Until (optional, blank means indefinite)</span>
           <input type="date" value={until} onChange={(e) => setUntil(e.target.value)} className="w-full rounded-xl border border-border bg-cream px-3 py-2 text-sm outline-none focus:border-terracotta" />
         </label>
         <div className="flex gap-2">
@@ -947,10 +947,10 @@ function DiscountModal({ filters, onClose, onDone }: { filters: BusinessFilters;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(67,53,47,0.4)] p-5" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="w-full max-w-sm rounded-spotly border border-border bg-surface p-6">
-        <h3 className="mb-1 text-lg text-warm-brown">Reward program — discount</h3>
+        <h3 className="mb-1 text-lg text-warm-brown">Reward program: discount</h3>
         <p className="mb-4 text-xs text-warm-clay">
           Applies a discount to every business matching your current filters. Free-package businesses are automatically
-          excluded — a % off a free plan doesn&apos;t mean anything, use &quot;Grant free trial&quot; for those instead.
+          excluded. A % off a free plan doesn&apos;t mean anything, use &quot;Grant free trial&quot; for those instead.
         </p>
         {result ? (
           <>
@@ -1003,10 +1003,10 @@ function TrialModal({ filters, onClose, onDone }: { filters: BusinessFilters; on
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(67,53,47,0.4)] p-5" onClick={(e) => e.target === e.currentTarget && onClose()}>
       <div className="w-full max-w-sm rounded-spotly border border-border bg-surface p-6">
-        <h3 className="mb-1 text-lg text-warm-brown">Reward program — free trial</h3>
+        <h3 className="mb-1 text-lg text-warm-brown">Reward program: free trial</h3>
         <p className="mb-4 text-xs text-warm-clay">
           Grants trial eligibility to Free-package businesses matching your current filters (any non-Free businesses
-          in the results are skipped). The owner still has to click &quot;Start Trial&quot; themselves — this doesn&apos;t
+          in the results are skipped). The owner still has to click &quot;Start Trial&quot; themselves. This doesn&apos;t
           upgrade them immediately.
         </p>
         {result ? (
@@ -1115,7 +1115,7 @@ function SingleTrialModal({ business, onClose, onDone }: { business: AdminBusine
       <div className="w-full max-w-sm rounded-spotly border border-border bg-surface p-6">
         <h3 className="mb-1 text-lg text-warm-brown">Grant a trial to {business.name}</h3>
         <p className="mb-4 text-xs text-warm-clay">
-          Emails the owner immediately. Grants eligibility only — they still have to click &quot;Start Trial&quot;
+          Emails the owner immediately. Grants eligibility only. They still have to click &quot;Start Trial&quot;
           themselves for the clock to actually start.
         </p>
         <label className="mb-4 block">

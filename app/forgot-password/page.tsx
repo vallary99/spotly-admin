@@ -36,7 +36,7 @@ export default function ForgotPasswordPage() {
           {sent ? (
             <>
               <p className="mb-6 text-sm text-warm-clay">
-                If <span className="font-semibold text-text">{email}</span> has an admin account, we&apos;ve sent a reset link — check your inbox.
+                If <span className="font-semibold text-text">{email}</span> has an admin account, we&apos;ve sent a reset link. Check your inbox.
               </p>
               <Link href="/login" className="block w-full rounded-full bg-terracotta py-2.5 text-center text-sm font-semibold text-white">
                 Back to login
