@@ -12,6 +12,7 @@ const NAV = [
   { href: "/business-approvals", label: "Business Approvals", icon: "bi-clipboard-check" },
   { href: "/transactions", label: "Transactions", icon: "bi-credit-card" },
   { href: "/moderation", label: "Moderation Queue", icon: "bi-flag" },
+  { href: "/unverified-users", label: "Unverified Accounts", icon: "bi-person-x" },
   { href: "/send-history", label: "Send History", icon: "bi-envelope" },
   {
     href: "/configuration",
@@ -23,6 +24,7 @@ const NAV = [
       { href: "/configuration/neighborhoods", label: "Neighborhoods" },
       { href: "/configuration/quick-filters", label: "Quick Filters" },
       { href: "/configuration/emails", label: "Email Templates" },
+      { href: "/configuration/beta", label: "Beta Program" },
     ],
   },
 ];

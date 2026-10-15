@@ -251,6 +251,28 @@ export interface BusinessFilters {
   offset?: number;
 }
 
+export interface UnverifiedUser {
+  id: string;
+  email: string;
+  name: string;
+  createdAt: string;
+  verificationExpiresAt: string | null;
+  expired: boolean;
+}
+
+export interface BetaOverview {
+  partnerLimit: number;
+  trialDays: number;
+  endedAt: string | null;
+  graceDays: number;
+  graceEndsAt: string | null;
+  status: "ACTIVE" | "GRACE_PERIOD" | "ENDED";
+  partners: number;
+  trialing: number;
+  awaitingActivation: number;
+  notified?: number;
+}
+
 export interface ModerationItem {
   id: string;
   reason: string;
@@ -321,6 +343,18 @@ function toQueryString(params: Record<string, unknown>): string {
 }
 
 export const api = {
+  beta: {
+    get: () => request<BetaOverview>("/admin/beta"),
+    update: (partnerLimit: number, trialDays: number) =>
+      request<BetaOverview>("/admin/beta", { method: "PUT", body: JSON.stringify({ partnerLimit, trialDays }) }),
+    end: (graceDays: number) =>
+      request<BetaOverview>("/admin/beta/end", { method: "POST", body: JSON.stringify({ graceDays }) }),
+    reopen: () => request<BetaOverview>("/admin/beta/reopen", { method: "POST" }),
+  },
+  unverifiedUsers: {
+    list: () => request<UnverifiedUser[]>("/admin/unverified-users"),
+    delete: (id: string) => request<{ deleted: boolean }>(`/admin/unverified-users/${id}`, { method: "DELETE" }),
+  },
   auth: {
     login: (email: string, password: string) =>
       request<{ accessToken: string; user: { id: string; email: string; name: string; role: string } }>(
