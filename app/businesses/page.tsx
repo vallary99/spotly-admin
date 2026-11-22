@@ -331,6 +331,19 @@ export default function BusinessesPage() {
                         Deactivate
                       </button>
                     )}
+                    {b.publishPaused && (
+                      <button
+                        onClick={() => {
+                          if (window.confirm(`Lift the publishing pause for ${b.name}? Their unposted past events will be excused.`)) {
+                            api.businesses.resetRecap(b.id).then(load).catch(() => {});
+                          }
+                        }}
+                        className="rounded-full border border-gold px-2.5 py-1 text-xs font-semibold text-warm-brown hover:bg-cream"
+                        title="This host's new-event publishing is paused for not adding highlights"
+                      >
+                        Lift publish pause
+                      </button>
+                    )}
                     <button
                       onClick={() => api.businesses.setHiddenGem(b.id, !b.isHiddenGem).then(load).catch(() => {})}
                       className="rounded-full border border-border px-2.5 py-1 text-xs font-semibold hover:bg-cream"

@@ -156,6 +156,7 @@ export interface AdminBusiness {
   profileViews: number;
   savesCount: number;
   isSuspended: boolean;
+  publishPaused?: boolean;
   suspendedUntil: string | null;
   isHiddenGem: boolean;
   isBetaPartner: boolean;
@@ -388,6 +389,7 @@ export const api = {
     getDetail: (id: string) => request<AdminBusinessDetail>(`/admin/businesses/${id}`),
     getReviews: (id: string, limit = 20, offset = 0) =>
       request<{ total: number; results: AdminReview[] }>(`/admin/businesses/${id}/reviews${toQueryString({ limit, offset })}`),
+    resetRecap: (id: string) => request<{ reset: boolean }>(`/admin/businesses/${id}/recap-reset`, { method: "POST" }),
     suspend: (id: string, reason?: string, until?: string) =>
       request(`/admin/businesses/${id}/suspend`, { method: "PUT", body: JSON.stringify({ reason, until }) }),
     // "Deactivate" in the UI — same underlying suspend mechanism, just
