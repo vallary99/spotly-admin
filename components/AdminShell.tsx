@@ -12,6 +12,7 @@ const NAV = [
   { href: "/business-approvals", label: "Business Approvals", icon: "bi-clipboard-check" },
   { href: "/transactions", label: "Transactions", icon: "bi-credit-card" },
   { href: "/moderation", label: "Moderation Queue", icon: "bi-flag" },
+  { href: "/highlights", label: "Highlights", icon: "bi-play-circle" },
   { href: "/unverified-users", label: "Unverified Accounts", icon: "bi-person-x" },
   { href: "/send-history", label: "Send History", icon: "bi-envelope" },
   {

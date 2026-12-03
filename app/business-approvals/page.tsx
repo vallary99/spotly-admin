@@ -10,6 +10,7 @@ const CATEGORY_LABELS: Record<string, string> = {
   ART_CRAFTS: "Art & Crafts",
   JEWELLERY_ACCESSORIES: "Jewellery & Accessories",
   GIFTS_LIFESTYLE: "Gifts & Lifestyle",
+  FOOD_DRINKS: "Food & Drinks",
 };
 
 // Pulled out of the general Businesses table into its own focused queue

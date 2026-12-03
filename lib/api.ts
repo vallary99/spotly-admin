@@ -157,8 +157,8 @@ export interface AdminBusiness {
   savesCount: number;
   isSuspended: boolean;
   publishPaused?: boolean;
+  recapSkips?: number;
   suspendedUntil: string | null;
-  isHiddenGem: boolean;
   isBetaPartner: boolean;
   isGrandfathered: boolean;
   discountPercent: number;
@@ -197,7 +197,6 @@ export interface AdminBusinessDetail {
   trialOfferDays: number | null;
   trialEndsAt: string | null;
   isTrialing: boolean;
-  isHiddenGem: boolean;
   isSuspended: boolean;
   suspendedUntil: string | null;
   suspensionReason: string | null;
@@ -240,7 +239,6 @@ export interface BusinessFilters {
   type?: "VENUE" | "EXPERIENCE_HOST" | "MADE_IN_KENYA";
   approvalStatus?: "APPROVED" | "PENDING" | "REJECTED";
   isSuspended?: boolean;
-  isHiddenGem?: boolean;
   firstCohortPremiumTrial?: boolean;
   registeredAfter?: string;
   registeredBefore?: string;
@@ -343,6 +341,23 @@ function toQueryString(params: Record<string, unknown>): string {
   return s ? `?${s}` : "";
 }
 
+export interface AdminHighlight {
+  id: string;
+  businessId: string;
+  businessName: string;
+  businessCity: string | null;
+  caption: string | null;
+  status: string;
+  rejectReason: string | null;
+  likeCount: number;
+  reportCount: number;
+  reportReasons: string | null;
+  videoUrl: string;
+  posterUrl: string | null;
+  durationSeconds: number | null;
+  createdAt: string;
+}
+
 export const api = {
   beta: {
     get: () => request<BetaOverview>("/admin/beta"),
@@ -351,6 +366,13 @@ export const api = {
     end: (graceDays: number) =>
       request<BetaOverview>("/admin/beta/end", { method: "POST", body: JSON.stringify({ graceDays }) }),
     reopen: () => request<BetaOverview>("/admin/beta/reopen", { method: "POST" }),
+  },
+  highlights: {
+    counts: () => request<Record<string, number>>("/admin/highlights/counts"),
+    list: (status: string) => request<AdminHighlight[]>(`/admin/highlights?status=${status}`),
+    approve: (id: string) => request(`/admin/highlights/${id}/approve`, { method: "PUT" }),
+    reject: (id: string, reason?: string) => request(`/admin/highlights/${id}/reject`, { method: "PUT", body: JSON.stringify({ reason }) }),
+    remove: (id: string) => request(`/admin/highlights/${id}/remove`, { method: "PUT" }),
   },
   unverifiedUsers: {
     list: () => request<UnverifiedUser[]>("/admin/unverified-users"),
@@ -399,8 +421,6 @@ export const api = {
     // undefined explicitly.
     deactivate: (id: string) => request(`/admin/businesses/${id}/suspend`, { method: "PUT", body: JSON.stringify({}) }),
     unsuspend: (id: string) => request(`/admin/businesses/${id}/unsuspend`, { method: "PUT" }),
-    setHiddenGem: (id: string, value: boolean) =>
-      request(`/admin/businesses/${id}/hidden-gem`, { method: "PUT", body: JSON.stringify({ value }) }),
     discountCampaign: (filters: BusinessFilters, discountPercent: number) =>
       request<{ affected: number; excludedStarterCount?: number; message?: string }>("/admin/businesses/discount-campaign", {
         method: "POST",

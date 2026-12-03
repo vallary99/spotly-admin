@@ -86,7 +86,6 @@ export default function BusinessesPage() {
       filters.approvalStatus ||
       filters.listingStatus ||
       filters.isSuspended !== undefined ||
-      filters.isHiddenGem !== undefined ||
       filters.registeredAfter ||
       filters.registeredBefore ||
       filters.minProfileViews != null,
@@ -97,7 +96,7 @@ export default function BusinessesPage() {
   // something precise: "there's an active filter you can't currently
   // see").
   const hasActiveDrawerFilters = Boolean(
-    filters.city || filters.neighborhood || filters.category || filters.isHiddenGem !== undefined || filters.firstCohortPremiumTrial !== undefined || filters.minProfileViews != null,
+    filters.city || filters.neighborhood || filters.category || filters.firstCohortPremiumTrial !== undefined || filters.minProfileViews != null,
   );
 
   return (
@@ -125,7 +124,7 @@ export default function BusinessesPage() {
 
       {/* Top bar — search, listing status, tier and date range are the
           ones judged most likely to be reached for often (Val, Sep
-          2026); city, neighbourhood, category, hidden gem, min views
+          2026); city, neighbourhood, category, min views
           and sort live in the side drawer instead, opened via "More
           filters" below. Tier's up here specifically because it
           directly gates the reward-program actions on this same page
@@ -261,6 +260,14 @@ export default function BusinessesPage() {
               <tr key={b.id} className="cursor-pointer border-b border-border last:border-0 hover:bg-cream/50" onClick={() => setDetailTarget(b.id)}>
                 <td className="px-4 py-3">
                   <div className="font-medium text-text">{b.name}</div>
+                  {(b.recapSkips ?? 0) >= 2 && (
+                    <span
+                      className="mt-0.5 inline-block rounded-full bg-[rgba(232,167,74,0.18)] px-2 py-0.5 text-[11px] font-semibold text-warm-brown"
+                      title="Chose 'We didn't take photos' for events in the last 90 days"
+                    >
+                      Skipped {b.recapSkips} recaps
+                    </span>
+                  )}
                   <div className="text-xs text-warm-clay">{b.category}</div>
                 </td>
                 <td className="px-4 py-3 text-xs text-warm-clay">
@@ -277,7 +284,6 @@ export default function BusinessesPage() {
                   ) : (
                     <span className="text-xs font-semibold text-success"><i className="bi bi-check-circle mr-1" />Active</span>
                   )}
-                  {b.isHiddenGem && <span className="ml-1.5 text-xs" title="Hidden Gem">✨</span>}
                 </td>
                 <td className="px-4 py-3">
                   {b.listingStatus === "ACTIVE" && <span className="text-xs font-semibold text-success">Active</span>}
@@ -305,7 +311,7 @@ export default function BusinessesPage() {
                   <div className="flex gap-1.5">
                     {/* Approve/Reject moved to their own dedicated
                         queue (Val, Sep 2026: Business Approvals) —
-                        Deactivate, Hidden Gem, and the reward-program
+                        Deactivate and the reward-program
                         buttons still don't mean anything for a business
                         that isn't live yet, so this stays a simple
                         pointer rather than falling through to that
@@ -344,13 +350,6 @@ export default function BusinessesPage() {
                         Lift publish pause
                       </button>
                     )}
-                    <button
-                      onClick={() => api.businesses.setHiddenGem(b.id, !b.isHiddenGem).then(load).catch(() => {})}
-                      className="rounded-full border border-border px-2.5 py-1 text-xs font-semibold hover:bg-cream"
-                      title={b.isHiddenGem ? "Remove Hidden Gem" : "Mark as Hidden Gem"}
-                    >
-                      ✨
-                    </button>
                     {/* Single-business reward actions — separate from
                         the filtered-segment campaign buttons above the
                         table, for rewarding one specific business
@@ -563,16 +562,6 @@ function FilterDrawer({
             onChange={(v) => onChange({ isSuspended: v === "" ? undefined : v === "true" })}
           />
           <LabeledSelect
-            label="Hidden Gem"
-            value={filters.isHiddenGem === undefined ? "" : String(filters.isHiddenGem)}
-            options={[
-              { value: "", label: "Any" },
-              { value: "true", label: "Hidden gem" },
-              { value: "false", label: "Not marked" },
-            ]}
-            onChange={(v) => onChange({ isHiddenGem: v === "" ? undefined : v === "true" })}
-          />
-          <LabeledSelect
             label="Beta Partner"
             value={filters.firstCohortPremiumTrial === undefined ? "" : String(filters.firstCohortPremiumTrial)}
             options={[
@@ -709,7 +698,6 @@ function BusinessDetailModal({
                 <DetailRow label="Registered" value={formatDate(detail.createdAt)} />
                 <DetailRow label="Went live" value={formatDate(detail.wentLiveAt)} />
                 <DetailRow label="Listing status" value={detail.listingStatus} />
-                <DetailRow label="Hidden Gem" value={detail.isHiddenGem ? "Yes ✨" : "No"} />
                 <DetailRow label="Deactivation status" value={detail.isSuspended ? "Deactivated" : "Active"} />
                 {detail.isSuspended && detail.suspensionReason && <DetailRow label="Reason" value={detail.suspensionReason} />}
                 {detail.isSuspended && <DetailRow label="Until" value={detail.suspendedUntil ? formatDate(detail.suspendedUntil) : "Indefinite"} />}
